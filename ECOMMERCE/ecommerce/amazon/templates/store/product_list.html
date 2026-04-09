@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body{
+        background: linear-gradient(to right, #f8fbff, #e6f0ff);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .header-title{
+        background: #1f2937;
+        color: #ffffff;
+        padding: 12px;
+        border-radius: 8px;
+        letter-spacing: 1px;
+    }
+
+    .search-box input{
+        padding: 8px 12px;
+        width: 240px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .search-box button{
+        padding: 8px 16px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .search-box button:hover{
+        background: #1e40af;
+    }
+
+    .products{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .product{
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .product:hover{
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .product img{
+        border-radius: 8px;
+        background: #f3f4f6;
+        padding: 6px;
+    }
+
+    .price{
+        color: #059669;
+        font-weight: bold;
+        margin: 8px 0;
+    }
+
+    .view-btn{
+        background: #f59e0b;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .view-btn:hover{
+        background: #d97706;
+    }
+
+</style>
+
+<center>
+    <h1 class="header-title">ONLINE SHOP</h1>
+</center>
+
+<hr>
+
+<center>
+    <form method="get" class="search-box">
+        <input type="text" name="q" placeholder="Search products...">
+        <button type="submit">Search</button>
+    </form>
+</center>
+
+<br>
+
+<div class="products">
+{% for product in products %}
+    <div class="product">
+        
+        <img src="{{ product.image.url }}" alt="{{product.name}}" width="180" height="180">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="price">₹ {{ product.price }}</p>
+
+        <a href="{% url 'product_detail' product.id %}">
+            <button class="view-btn">View Details</button>
+        </a>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

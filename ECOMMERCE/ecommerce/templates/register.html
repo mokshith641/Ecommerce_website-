@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body{
+        background-color: antiquewhite;
+    }
+</style>
+
+    <center><h2 style="background-color: black; color:white; border-radius:50px; width:250px;">REGISTER</h2></center>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <center><button type="submit" style="background-color: orange;">REGISTER</button></center>
+    </form>
+{% endblock %}

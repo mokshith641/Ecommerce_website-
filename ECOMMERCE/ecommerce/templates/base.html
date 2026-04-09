@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-COMMERCE</title>
+</head>
+<body>
+    <nav><center>
+        <a style="text-decoration: none; margin-right:20px;" href="{% url 'product_list' %}"><button style="background-color: bisque;">HOME 🏠</button></a>
+    {% if user.is_authenticated %}
+        Welcome {{ user.username }}
+        <a style="text-decoration: none; margin-right:20px;" href="{% url 'view_cart' %}"><button style="background-color: bisque;">CART 🛒</button></a>
+        <a style="text-decoration: none; margin-right:20px;" href="{% url 'logout' %}"><button style="background-color: bisque;">LOGOUT🔒</button></a>
+    {% else %}
+        <a style="text-decoration: none; margin-right:20px;" href="{% url 'login' %}"><button style="background-color: bisque;">LOGIN 🔐</button></a>
+        <a style="text-decoration: none; margin-right:20px;" href="{% url 'register' %}"><button style="background-color: bisque;">REGISTER</button></a>
+    {% endif %}
+    </center></nav>
+<hr>
+{% block content %}
+{% endblock %}
+</body>
+</html>

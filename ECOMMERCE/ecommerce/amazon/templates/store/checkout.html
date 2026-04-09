@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body{
+        background: linear-gradient(to right, #f8fafc, #e0f2fe);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .checkout-container{
+        max-width: 520px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .checkout-title{
+        text-align: center;
+        background: #111827;
+        color: white;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    form p{
+        margin-bottom: 14px;
+    }
+
+    input, textarea, select{
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus{
+        border-color: #2563eb;
+        box-shadow: 0 0 4px rgba(37,99,235,0.4);
+    }
+
+    .place-btn{
+        width: 100%;
+        margin-top: 18px;
+        padding: 12px;
+        background: #10b981;
+        border: none;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .place-btn:hover{
+        background: #059669;
+        transform: scale(1.02);
+    }
+
+</style>
+
+<div class="checkout-container">
+
+    <h2 class="checkout-title">Checkout</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="place-btn">Place Order</button>
+    </form>
+
+</div>
+
+{% endblock %}

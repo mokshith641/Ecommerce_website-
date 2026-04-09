@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #e0f2fe, #f0fdf4);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .success-card{
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .success-icon{
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        h1{
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+
+        p{
+            color: #374151;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .shop-btn{
+            background: #2563eb;
+            border: none;
+            padding: 12px 22px;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .shop-btn:hover{
+            background: #1e40af;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="success-icon">✅</div>
+
+        <h1>Order Placed Successfully</h1>
+
+        <p>Thank you for your purchase! Your order has been confirmed and will be processed shortly.</p>
+
+        <a href="{% url 'product_list' %}" style="text-decoration:none;">
+            <button class="shop-btn">Continue Shopping</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
